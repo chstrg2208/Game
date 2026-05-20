@@ -1,0 +1,242 @@
+[gd_scene load_steps=7 format=3 uid="uid://dfy3e4f5g6h7j"]
+
+[ext_resource type="Script" path="res://scenes/MainMenu.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.04, 0.04, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.07, 0.08, 0.15, 0.75)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.0, 0.8, 1.0, 0.4)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.0, 0.0, 0.0, 0.4)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.08, 0.1, 0.2, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.0, 0.5, 0.8, 0.5)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.12, 0.18, 0.35, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.0, 0.9, 1.0, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.0, 0.9, 1.0, 0.2)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.0, 0.4, 0.6, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.0, 0.9, 1.0, 1.0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="BG" type="Panel" parent="." id="BG_1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="TitleContainer" type="VBoxContainer" parent="." id="TitleContainer_1"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 60.0
+offset_right = 300.0
+offset_bottom = 180.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="TitleContainer" id="Title_1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_colors/font_outline_color = Color(0, 0.8, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 64
+text = "MATH RUNNER 3D"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="TitleContainer" id="Subtitle_1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0.5, 1)
+theme_override_colors/font_outline_color = Color(1, 0, 0.5, 0.2)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "FIRST-PERSON ARITHMETIC OBSTACLE COURSE"
+horizontal_alignment = 1
+
+[node name="ContentHBox" type="HBoxContainer" parent="." id="ContentHBox_1"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -100.0
+offset_right = 450.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="MenuPanel" type="PanelContainer" parent="ContentHBox" id="MenuPanel_1"]
+custom_minimum_size = Vector2(400, 320)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="ContentHBox/MenuPanel" id="Margin_menu"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 25
+
+[node name="VBox" type="VBoxContainer" parent="ContentHBox/MenuPanel/Margin" id="VBox_menu"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="DifficultyLabel" type="Label" parent="ContentHBox/MenuPanel/Margin/VBox" id="DifficultyLabel_1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+text = "SELECT DIFFICULTY"
+horizontal_alignment = 1
+
+[node name="DifficultyHBox" type="HBoxContainer" parent="ContentHBox/MenuPanel/Margin/VBox" id="DifficultyHBox_1"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BtnEasy" type="Button" parent="ContentHBox/MenuPanel/Margin/VBox/DifficultyHBox" id="BtnEasy_1"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+toggle_mode = true
+button_pressed = true
+text = "EASY"
+
+[node name="BtnMedium" type="Button" parent="ContentHBox/MenuPanel/Margin/VBox/DifficultyHBox" id="BtnMedium_1"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+toggle_mode = true
+text = "MEDIUM"
+
+[node name="BtnHard" type="Button" parent="ContentHBox/MenuPanel/Margin/VBox/DifficultyHBox" id="BtnHard_1"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+toggle_mode = true
+text = "HARD"
+
+[node name="Spacer" type="Control" parent="ContentHBox/MenuPanel/Margin/VBox" id="Spacer_1"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+
+[node name="BtnStart" type="Button" parent="ContentHBox/MenuPanel/Margin/VBox" id="BtnStart_1"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 1, 0.8, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "START SYSTEM"
+
+[node name="BtnExit" type="Button" parent="ContentHBox/MenuPanel/Margin/VBox" id="BtnExit_1"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "EXIT"
+
+[node name="HelpPanel" type="PanelContainer" parent="ContentHBox" id="HelpPanel_1"]
+custom_minimum_size = Vector2(400, 320)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="ContentHBox/HelpPanel" id="Margin_help"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 25
+
+[node name="VBox" type="VBoxContainer" parent="ContentHBox/HelpPanel/Margin" id="VBox_help"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="InstructionsTitle" type="Label" parent="ContentHBox/HelpPanel/Margin/VBox" id="InstructionsTitle_1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0, 0.9, 1.0, 1)
+theme_override_font_sizes/font_size = 18
+text = "MISSION PROFILE"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="ContentHBox/HelpPanel/Margin/VBox" id="HSeparator_menu"]
+layout_mode = 2
+
+[node name="InstructionsText" type="RichTextLabel" parent="ContentHBox/HelpPanel/Margin/VBox" id="InstructionsText_1"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.8, 0.85, 0.9, 1)
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "[color=#00e5ff]• CONTROL:[/color] Use [b]W/A/S/D[/b] or [b]Arrow Keys[/b] to move left and right. Use [b]SPACE[/b] to jump over obstacles.
+[color=#00e5ff]• MISSION:[/color] An equation is shown at the top of the HUD. Calculate the result in real-time.
+[color=#00e5ff]• ENGAGEMENT:[/color] Approach the 3-gate barrier. Steer into the gate showing the [b]correct answer[/b].
+[color=#00e5ff]• HAZARDS:[/color] Crashing into wrong gates damages your core integrity. Lose all integrity and the run terminates."

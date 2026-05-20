@@ -1,0 +1,3 @@
+@echo off
+echo Khoi dong Godot Engine o che do OpenGL (Compatibility)...
+start "" "%~dp0Godot_v4.3-stable_win64.exe" --rendering-method gl_compatibility
